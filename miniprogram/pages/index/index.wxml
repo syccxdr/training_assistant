@@ -1,0 +1,37 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">今日训练</text>
+    <text class="subtitle">告诉 AI 教练你的目标</text>
+  </view>
+
+  <view class="form-group">
+    <view class="label">训练部位 / 目标</view>
+    <picker bindchange="bindTargetChange" value="{{targetIndex}}" range="{{targets}}">
+      <view class="picker-input">
+        {{targets[targetIndex] || '请选择训练部位'}}
+      </view>
+    </picker>
+  </view>
+
+  <view class="form-group">
+    <view class="label">今日状态 & 备注</view>
+    <textarea 
+      class="status-input" 
+      placeholder="例如：昨晚睡眠不足，右膝微痛..." 
+      bindinput="bindStatusInput"
+      auto-height
+    />
+  </view>
+
+  <view class="action-area">
+    <button class="btn-primary" bindtap="onGeneratePlan" loading="{{isLoading}}">
+      {{isLoading ? 'AI 思考中...' : '生成训练计划'}}
+    </button>
+  </view>
+
+  <view class="tips">
+    <text>💡 Tip: AI 会根据你的状态自动调整训练容量。</text>
+  </view>
+</view>
+

@@ -1,0 +1,75 @@
+<!--pages/logger/index.wxml-->
+<view class="container">
+
+  <view wx:if="{{!plan}}" class="empty-state">
+    <text class="empty-text">当前无进行中的训练</text>
+    <button class="btn-primary" bindtap="goHome">去生成新计划</button>
+  </view>
+
+  <view wx:else class="logger-content">
+    <view class="header">
+      <text class="title">正在训练: {{plan.title}}</text>
+    </view>
+
+    <view class="exercise-list">
+      <block wx:for="{{logs}}" wx:for-item="ex" wx:for-index="exIdx" wx:key="id">
+        <view class="card ex-card">
+          <view class="ex-name">{{ex.name}}</view>
+          
+          <view class="set-header">
+            <text>组号</text>
+            <text>重量 (kg)</text>
+            <text>次数</text>
+            <text>RPE</text>
+          </view>
+
+          <block wx:for="{{ex.sets}}" wx:for-item="set" wx:for-index="setIdx" wx:key="index">
+            <view class="set-row">
+              <view class="set-num">{{setIdx + 1}}</view>
+              
+              <input 
+                class="input-box" 
+                type="number" 
+                value="{{set.weight}}" 
+                placeholder="{{set.target_weight}}"
+                data-ex-idx="{{exIdx}}"
+                data-set-idx="{{setIdx}}"
+                data-field="weight"
+                bindinput="onInputChange"
+              />
+              
+              <input 
+                class="input-box" 
+                type="number" 
+                value="{{set.reps}}"
+                placeholder="{{set.target_reps}}"
+                data-ex-idx="{{exIdx}}"
+                data-set-idx="{{setIdx}}"
+                data-field="reps"
+                bindinput="onInputChange"
+              />
+              
+              <input 
+                class="input-box" 
+                type="number" 
+                value="{{set.rpe}}"
+                placeholder="-"
+                data-ex-idx="{{exIdx}}"
+                data-set-idx="{{setIdx}}"
+                data-field="rpe"
+                bindinput="onInputChange"
+              />
+            </view>
+          </block>
+        </view>
+      </block>
+    </view>
+
+    <view class="footer-action">
+      <button class="btn-primary finish-btn" bindtap="finishWorkout" loading="{{isSaving}}">
+        完成训练 & 保存
+      </button>
+    </view>
+  </view>
+</view>
+

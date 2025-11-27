@@ -1,0 +1,112 @@
+/* pages/profile/index.wxss */
+.profile-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
+  background-color: var(--card-bg);
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.avatar {
+  width: 60px;
+  height: 60px;
+  background-color: #333;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  margin-right: 16px;
+  border: 2px solid var(--primary-color);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+}
+
+.nickname {
+  font-size: 20px;
+  font-weight: bold;
+  color: white;
+}
+
+.role {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.stats-grid {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.stat-item {
+  background-color: var(--card-bg);
+  flex: 1;
+  margin: 0 4px;
+  padding: 16px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.stat-item:first-child { margin-left: 0; }
+.stat-item:last-child { margin-right: 0; }
+
+.val {
+  display: block;
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+.section {
+  margin-bottom: 30px;
+}
+
+.section-title {
+  font-size: 16px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.data-row {
+  display: flex;
+  justify-content: space-between;
+  background-color: var(--card-bg);
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.highlight {
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+.menu-list {
+  background-color: var(--card-bg);
+  border-radius: 12px;
+}
+
+.menu-item {
+  padding: 16px;
+  border-bottom: 1px solid #333;
+  display: flex;
+  justify-content: space-between;
+  color: white;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.arrow {
+  color: #666;
+}
+

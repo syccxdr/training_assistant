@@ -1,0 +1,63 @@
+<!--pages/plan/index.wxml-->
+<view class="container">
+  
+  <!-- Empty State -->
+  <view wx:if="{{!plan}}" class="empty-state">
+    <text class="empty-text">暂无今日计划</text>
+    <text class="empty-sub">请前往「训练」页面生成</text>
+  </view>
+
+  <!-- Plan Content -->
+  <view wx:else class="plan-content">
+    <view class="plan-header">
+      <text class="plan-title">{{plan.title}}</text>
+      <view class="plan-meta">
+        <text class="tag">{{plan.target_body_part}}</text>
+        <text class="date">{{plan.date}}</text>
+      </view>
+      <view class="ai-summary">
+        <text class="summary-label">📋 AI 教练笔记:</text>
+        <text class="summary-text">{{plan.summary}}</text>
+      </view>
+    </view>
+
+    <view class="exercise-list">
+      <block wx:for="{{plan.exercises}}" wx:key="id">
+        <view class="card exercise-card">
+          <view class="ex-header">
+            <text class="ex-name">{{item.name}}</text>
+            <text class="ex-type">{{item.type}}</text>
+          </view>
+          
+          <view class="ex-details">
+            <view class="detail-item">
+              <text class="val">{{item.sets}} x {{item.reps}}</text>
+              <text class="lbl">组 x 次</text>
+            </view>
+            <view class="detail-item">
+              <text class="val">@{{item.rpe_target}}</text>
+              <text class="lbl">RPE强度</text>
+            </view>
+            <view class="detail-item">
+              <text class="val">{{item.rest_sec}}s</text>
+              <text class="lbl">休息</text>
+            </view>
+          </view>
+
+          <view class="ex-guide" wx:if="{{item.weight_guide}}">
+            <text>⚖️ 建议: {{item.weight_guide}}</text>
+          </view>
+          
+          <view class="ex-note" wx:if="{{item.note}}">
+            <text>💡 {{item.note}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <view class="footer-action">
+      <button class="btn-primary start-btn" bindtap="startWorkout">开始训练 (Log)</button>
+    </view>
+  </view>
+</view>
+
